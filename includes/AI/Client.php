@@ -39,10 +39,6 @@ class Client {
 			return [ 'error' => $response->get_error_message() ];
 		}
 
-		if ( ! is_string( $response ) ) {
-			return [ 'error' => __( 'Unexpected response from AI provider.', 'kratt' ) ];
-		}
-
 		$decoded = json_decode( self::strip_json_fences( $response ), associative: true );
 
 		if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $decoded ) ) {
@@ -141,13 +137,6 @@ class Client {
 			return [
 				'findings' => [],
 				'error'    => $response->get_error_message(),
-			];
-		}
-
-		if ( ! is_string( $response ) ) {
-			return [
-				'findings' => [],
-				'error'    => __( 'Unexpected response from AI provider.', 'kratt' ),
 			];
 		}
 
