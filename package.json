@@ -1,6 +1,6 @@
 {
   "name": "kratt",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "WordPress AI block composer",
   "scripts": {
     "build": "wp-scripts build",
@@ -8,11 +8,15 @@
     "lint:js": "wp-scripts lint-js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.66.1",
     "@wordpress/scripts": "^31.7.0"
   },
   "overrides": {
     "qs": "^6.16.0",
-    "postcss-selector-parser@^6": "^6.1.4"
+    "postcss-selector-parser@^6": "^6.1.4",
+    "@babel/core": "^7.29.1",
+    "markdownlint-cli": {
+      "minimatch": "^3.1.5"
+    }
   }
 }
